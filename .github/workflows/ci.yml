@@ -20,7 +20,7 @@ jobs:
       - name: gitleaks over the full history
         run: >-
           docker run --rm --network none -v "$PWD:/repo:ro"
-          ghcr.io/gitleaks/gitleaks:v8.28.0@sha256:cdbb7c955abce02001a9f6c9f602fb195b7fadc1e812065883f695d1eeaba854
+          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
           detect --source /repo --no-banner --redact --log-level info
 
   lint:
@@ -53,7 +53,7 @@ jobs:
         working-directory: ${{ runner.temp }}/rendered
         run: >-
           docker run --rm --network none -v "$PWD:/mnt:ro" -w /mnt
-          koalaman/shellcheck:v0.10.0@sha256:2097951f02e735b613f4a34de20c40f937a6c8f18ecb170612c88c34517221fb
+          koalaman/shellcheck:v0.12.0@sha256:58f379f5dc85dd049c9795f66706745f7cf9c8638f5149f4a5b87c0d42de4149
           --severity=info --format=gcc ./*
 
   linux-smoke:

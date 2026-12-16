@@ -3,15 +3,15 @@
 
 set -euo pipefail
 
-version="2.74.0"
+version="2.75.0"
 case "$(uname -m)" in
   x86_64)
     arch="amd64"
-    sha256="1b98a567f726f41540414aea4caf912699d53e248b29ccf8369cf553657b2374"
+    sha256="b98d9f3b398399417924a8f999b36a3bad6f970d0758897f7299abf437e18f84"
     ;;
   aarch64 | arm64)
     arch="arm64"
-    sha256="bf89495d1aab5e4fa0fc1ba9457837b34ee8dec9b787570f2de3e1c12a5835a5"
+    sha256="e591b245c90a553ca7c5cdf124db4f91fecce93a7e1d8ebdb7bc9cca07143133"
     ;;
   *)
     echo "Unsupported architecture: $(uname -m)" >&2
