@@ -13,13 +13,13 @@
 # reports pins that fall behind.
 [pins.prezto]
   repo = "sorin-ionescu/prezto"
-  ref = "cff2d01871425b1b80710f8ec6a475c5a53145b4"
+  ref = "a7c61670c3492358bfe1dd793cb891987bbb4f49"
 
-# Loaded directly: prezto's submodule lags behind (v1.20.0 from 2024-01)
+# Loaded directly: prezto's submodule lags behind, this pin can move on its own
 [pins.powerlevel10k]
   repo = "romkatv/powerlevel10k"
-  ref = "7ddd1b2715c3844275214347a3572ac1fdd6dc39"
-  sha256 = "9794636c4cdfaf834cefdb55c4e7d5f0e9bf78451ecd6f4ea2bd85a026d7f296"
+  ref = "00919c410b0b831044202028b0d77caa1a3a2f5a"
+  sha256 = "19ec0ad363071d37941ae25b5800dc210d0abcfe8643e97c27aec17cf15e789f"
 
 # MesloLGS NF v2.3.3
 [pins.fonts]
@@ -36,10 +36,10 @@
 # zellij-no-web-<arch>-unknown-linux-musl.tar.gz.
 [pins.zellij]
   repo = "zellij-org/zellij"
-  release = "v0.46.0"
+  release = "v0.46.1"
 [pins.zellij.sha256]
-  x86_64 = "6ddb3296479e8832c2c7a43252e404877b6507c833719663dd10b3b2182185fa"
-  aarch64 = "f43fbb9fa1bfd945c70a932c2d8974d23c60dae118d13915b762d944774f601d"
+  x86_64 = "f3819946d8fd129b46c68890413168bf3abe13f797e620627d7d569b7565f0bf"
+  aarch64 = "c0d303cc8a8af1ac3ffb41be5b96fecdb7658ac0131ea03902039bcc4a0fc7cd"
 
 # One entry per tool in dot_tool-versions. asdf-java ships its version list
 # in the repo, so a new JDK needs a newer ref.
@@ -48,7 +48,7 @@
   ref = "779c8dc84b3bdab38c2c80622d315c2c3267f74b"
 [pins.asdf.java]
   repo = "halcyon/asdf-java"
-  ref = "bc4c3f265924c8f17718aaceae20edba1b86f5cb"
+  ref = "997274a6de41107e898dee49529afa5bb8f30212"
 [pins.asdf.python]
   repo = "asdf-community/asdf-python"
   ref = "abc2a03863e4d569b4f9de0d0efc1a88d96c2c12"
