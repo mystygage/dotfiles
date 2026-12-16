@@ -16,4 +16,5 @@ Library/**
 .config/asdf
 .config/asdf/**
 .tool-versions
+.default-npm-packages
 {{- end }}

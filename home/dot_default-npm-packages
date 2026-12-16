@@ -1,0 +1,3 @@
+# Global npm packages. asdf-nodejs installs them after every new Node version.
+# Adding one here does not install it for the current version: run npm i -g.
+@fission-ai/openspec
