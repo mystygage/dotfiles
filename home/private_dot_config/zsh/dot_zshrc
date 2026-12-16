@@ -103,6 +103,40 @@ if command -v op &>/dev/null; then
   compdef _op op
 fi
 
+# Load the Metis key from 1Password when starting OpenCode. The 1Password
+# reference comes from the local chezmoi config (metisref), this repo is public.
+# Without it opencode runs unwrapped.
+[[ -r "$ZDOTDIR/opencode.zsh" ]] && source "$ZDOTDIR/opencode.zsh"
+if [[ "$OSTYPE" == darwin* && -n "${OPENCODE_METIS_REF:-}" ]]; then
+  opencode() {
+    case "${1:-}" in
+      service|pair|upgrade|update|uninstall)
+        command opencode "$@"
+        return
+        ;;
+    esac
+
+    local arg
+    for arg in "$@"; do
+      case "$arg" in
+        --) break ;;
+        -h|--help|-v|--version|--completions|--completions=*|--server|--server=*)
+          command opencode "$@"
+          return
+          ;;
+      esac
+    done
+
+    local metis_api_key
+    if ! metis_api_key="$(command op read "$OPENCODE_METIS_REF")" || [[ -z "$metis_api_key" ]]; then
+      print -u2 'opencode: Could not load the Metis API key from 1Password.'
+      return 1
+    fi
+
+    METIS_API_KEY="$metis_api_key" command opencode --standalone "$@"
+  }
+fi
+
 # use yubikey agent
 [[ -S "${HOMEBREW_PREFIX}/var/run/yubikey-agent.sock" ]] && export SSH_AUTH_SOCK="${HOMEBREW_PREFIX}/var/run/yubikey-agent.sock"
 

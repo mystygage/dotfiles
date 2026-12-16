@@ -48,6 +48,18 @@
 {{-   fail (printf "lostcontact is not a valid email address: %s" $lostcontact) -}}
 {{- end -}}
 
+{{- /* 1Password reference to the Metis API key for the opencode wrapper in .zshrc. Local config only, this repo is public. Empty runs opencode unwrapped. */ -}}
+{{- $metisref := "" -}}
+{{- if hasKey . "metisref" -}}
+{{-   $metisref = .metisref -}}
+{{- else if and $interactive (eq .chezmoi.os "darwin") -}}
+{{-   $metisref = promptString "1Password reference to the Metis API key (op://vault/item/field), empty runs opencode unwrapped" "" -}}
+{{- end -}}
+{{- /* Rendered into .zsh in single quotes */ -}}
+{{- if and $metisref (not (regexMatch "^op://[^'\n\\\\]+$" $metisref)) -}}
+{{-   fail (printf "metisref is not a 1Password reference (op://...): %s" $metisref) -}}
+{{- end -}}
+
 {{- if $interactive -}}
 {{-   writeToStdout "💡 Tip: you can re-enter your name and email with `chezmoi init --data=false`.\n" -}}
 {{- end -}}
@@ -63,3 +75,4 @@ sourceDir = {{ .chezmoi.sourceDir | quote }}
   email = {{ $email | quote }}
   installmas = {{ $installmas | quote }}
   lostcontact = {{ $lostcontact | quote }}
+  metisref = {{ $metisref | quote }}

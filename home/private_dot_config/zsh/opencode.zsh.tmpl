@@ -1,0 +1,5 @@
+{{- /* Renders empty without metisref, then chezmoi removes the file */ -}}
+{{- with get . "metisref" -}}
+# Rendered from metisref in the local chezmoi config, see .chezmoi.toml.tmpl
+typeset -g OPENCODE_METIS_REF={{ . | squote }}
+{{ end -}}
