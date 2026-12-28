@@ -24,7 +24,8 @@ if [ ! -L "${HOME_CACHE_FOLDER}" ] ; then
 fi
 
 # Check if the Xcode license is agreed to and agree if not.
-if /usr/bin/xcrun clang 2>&1 | grep -q license; then
+# clang fails without input files either way, only its message tells.
+if [[ "$(/usr/bin/xcrun clang 2>&1 || true)" == *license* ]]; then
   echo "Asking for Xcode license confirmation:"
   sudo xcodebuild -license
 fi

@@ -28,7 +28,7 @@ defaults write -g AppleKeyboardUIMode -int 3
 {{ $lostcontact := get . "lostcontact" -}}
 {{ if $lostcontact -}}
 LOGIN_TEXT="Found this computer? Please contact me at {{ $lostcontact }}"
-echo "$LOGIN_TEXT" | grep -q '[()]' && LOGIN_TEXT="'$LOGIN_TEXT'"
+if [[ "$LOGIN_TEXT" == *['()']* ]]; then LOGIN_TEXT="'$LOGIN_TEXT'"; fi
 sudo defaults write /Library/Preferences/com.apple.loginwindow LoginwindowText "$LOGIN_TEXT"
 {{ end -}}
 
