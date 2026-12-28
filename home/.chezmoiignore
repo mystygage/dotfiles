@@ -9,6 +9,7 @@ Library/**
 .config/zed
 .config/zed/**
 .local/bin/idea
+.local/bin/git-yubikey-notify
 .local/bin/update-brew
 .local/bin/sync-withings-garmin.sh
 .config/nvim

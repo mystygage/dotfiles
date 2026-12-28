@@ -1,6 +1,12 @@
 {{ if eq .chezmoi.os "darwin" }}
 [credential]
     helper = osxkeychain
+# Say what a YubiKey touch is for. The variant is set because git can't tell
+# from the wrapper's name that it behaves like OpenSSH.
+[core]
+    sshCommand = {{ .chezmoi.homeDir }}/.local/bin/git-yubikey-notify ssh
+[ssh]
+    variant = ssh
 {{ end }}
 [filter "lfs"]
     clean = git-lfs clean -- %f
@@ -17,6 +23,9 @@
     # Sign with whichever YubiKey is plugged in, if allowed_signers lists it
     # (keys in .chezmoidata.toml). Absolute path: GUI apps lack ~/.local/bin.
     defaultKeyCommand = {{ .chezmoi.homeDir }}/.local/bin/git-signing-key
+{{- if eq .chezmoi.os "darwin" }}
+    program = {{ .chezmoi.homeDir }}/.local/bin/git-yubikey-notify
+{{- end }}
 [init]
     defaultBranch = main
 [advice]

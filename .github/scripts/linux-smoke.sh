@@ -34,7 +34,7 @@ output="$(chezmoi apply </dev/null 2>&1)"
 
 echo "--- macOS-only files stay away"
 for path in Library .config/ghostty .config/zed .config/nvim .config/asdf .tool-versions \
-  .local/bin/idea .local/bin/update-brew .local/bin/sync-withings-garmin.sh; do
+  .local/bin/idea .local/bin/git-yubikey-notify .local/bin/update-brew .local/bin/sync-withings-garmin.sh; do
   [ ! -e "$HOME/$path" ] || fail "macOS-only path deployed: $path"
 done
 

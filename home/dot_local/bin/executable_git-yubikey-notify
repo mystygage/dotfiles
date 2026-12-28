@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Says what a YubiKey touch is for, then runs the real program. Set in git config:
+#   gpg.ssh.program = git-yubikey-notify        commits and tags, git adds the ssh-keygen arguments
+#   core.sshCommand = git-yubikey-notify ssh    push, pull, fetch and clone
+# Only a hint: other programs can ask for a touch without it.
+
+set -euo pipefail
+
+notify() {
+  # Detached from git's pipes. A missing GUI session must never break git.
+  osascript -e 'on run argv' \
+    -e 'display notification (item 2 of argv) with title (item 1 of argv) sound name "Glass"' \
+    -e 'end run' -- "$1" "$2" </dev/null >/dev/null 2>&1 &
+}
+
+if [[ "${1:-}" == ssh ]]; then
+  shift
+  command="${*: -1}"
+  case "$command" in
+    git-receive-pack*) action="Push" ;;
+    git-upload-pack*) action="Fetch" ;;
+    *) action="" ;;
+  esac
+  # A running ControlMaster connection needs no new login, so no touch either
+  if [[ -n "$action" ]] && ! ssh -O check "${@:1:$#-1}" </dev/null >/dev/null 2>&1; then
+    repo="${command#* }"
+    notify "YubiKey: $action" "${repo//\'/}"
+  fi
+  exec ssh "$@"
+fi
+
+if [[ "${1:-}" == -Y && "${2:-}" == sign ]]; then
+  # The last argument is the file to sign: git's raw commit or tag object
+  file="${*: -1}"
+  tag="$(sed -n -e '/^$/q' -e 's/^tag //p' "$file" 2>/dev/null || true)"
+  subject="$(sed -e '1,/^$/d' "$file" 2>/dev/null | sed -n 1p || true)"
+  if [[ -n "$tag" ]]; then
+    notify "YubiKey: Tag" "$(basename "$PWD"): $tag"
+  else
+    notify "YubiKey: Commit" "$(basename "$PWD"): $subject"
+  fi
+fi
+exec ssh-keygen "$@"
